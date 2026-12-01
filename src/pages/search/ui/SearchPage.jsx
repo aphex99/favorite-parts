@@ -57,13 +57,16 @@ export function SearchPage() {
       : getProducts(currentData.goods);
 
   return (
-    <main className="container py-3">
-      <div className="d-flex align-items-center gap-2 mb-3">
-        <label htmlFor="part-number">Номер</label>
+    <main className="container py-4">
+      <div className="d-flex flex-column flex-sm-row align-items-sm-center gap-2 mb-3">
+        <label htmlFor="part-number" className="form-label mb-0">
+          Номер
+        </label>
         <input
           id="part-number"
           name="number"
           type="text"
+          className={validationError ? 'form-control is-invalid' : 'form-control'}
           value={number}
           aria-invalid={Boolean(validationError)}
           aria-describedby={validationError ? 'part-number-error' : undefined}

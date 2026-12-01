@@ -3,12 +3,12 @@ const SKELETON_ROWS = Array.from({ length: 5 }, (_, index) => index);
 export function TableSkeleton() {
   return (
     <div
-      className="placeholder-glow"
+      className="placeholder-glow table-responsive"
       role="status"
       aria-label="Loading manufacturers"
     >
-      <table className="table" aria-hidden="true" aria-busy="true">
-        <thead>
+      <table className="table table-striped align-middle" aria-hidden="true" aria-busy="true">
+        <thead className="table-light">
           <tr>
             <th scope="col">Производитель</th>
             <th scope="col">Номер</th>
