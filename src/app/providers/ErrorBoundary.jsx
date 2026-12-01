@@ -14,10 +14,14 @@ export class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <main className="container py-3" role="alert">
+        <main className="container py-4" role="alert">
           <h1>Что-то пошло не так</h1>
           <p>Перезагрузите страницу, чтобы попробовать снова</p>
-          <button type="button" onClick={() => window.location.reload()}>
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            onClick={() => window.location.reload()}
+          >
             Перезагрузить страницу
           </button>
         </main>

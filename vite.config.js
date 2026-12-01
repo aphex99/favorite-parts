@@ -1,8 +1,7 @@
-import react from '@vitejs/plugin-react'
-import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vitest/config';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -10,9 +9,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  base: '/favorite-parts',
   test: {
     clearMocks: true,
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],
   },
-})
+});

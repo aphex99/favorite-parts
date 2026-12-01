@@ -24,7 +24,11 @@ export const OffersTable = ({ product, onBack }) => {
 
   return (
     <>
-      <button type={'button'} onClick={onBack}>
+      <button
+        type="button"
+        className="btn btn-outline-secondary btn-sm mb-3"
+        onClick={onBack}
+      >
         Back
       </button>
 
@@ -41,32 +45,40 @@ export const OffersTable = ({ product, onBack }) => {
               role="alert"
             >
               <p>{getApiErrorMessage(error)}</p>
-              <button onClick={refetch}>Повторить запрос</button>
+              <button
+                type="button"
+                className="btn btn-outline-danger btn-sm"
+                onClick={refetch}
+              >
+                Повторить запрос
+              </button>
             </div>
           )}
 
-          <table className="table">
-            <thead>
-              <tr>
-                <th scope="col">Производитель</th>
-                <th scope="col">Цена</th>
-                <th scope="col">Остаток на складе</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visibleOffers.map((offer, index) => (
-                <tr key={offer.warehouse?.goodsID ?? offer.goodsID}>
-                  <td>{offer.brand}</td>
-                  <td>
-                    {Boolean(offer.warehouse?.price)
-                      ? formatPrice(offer.warehouse?.price)
-                      : '-'}
-                  </td>
-                  <td>{offer.warehouse?.stock ?? 'Нет в наличии'}</td>
+          <div className="table-responsive">
+            <table className="table table-striped align-middle">
+              <thead className="table-light">
+                <tr>
+                  <th scope="col">Производитель</th>
+                  <th scope="col">Цена</th>
+                  <th scope="col">Остаток на складе</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {visibleOffers.map((offer) => (
+                  <tr key={offer.warehouse?.goodsID ?? offer.goodsID}>
+                    <td>{offer.brand}</td>
+                    <td>
+                      {Boolean(offer.warehouse?.price)
+                        ? formatPrice(offer.warehouse?.price)
+                        : '-'}
+                    </td>
+                    <td>{offer.warehouse?.stock ?? 'Нет в наличии'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {pageCount > 1 && (
             <Pagination page={page} setPage={setPage} pageCount={pageCount} />
