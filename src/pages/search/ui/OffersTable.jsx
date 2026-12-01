@@ -69,7 +69,7 @@ export const OffersTable = ({ product, onBack }) => {
                   <tr key={offer.warehouse?.goodsID ?? offer.goodsID}>
                     <td>{offer.brand}</td>
                     <td>
-                      {Boolean(offer.warehouse?.price)
+                      {offer.warehouse?.price != null
                         ? formatPrice(offer.warehouse?.price)
                         : '-'}
                     </td>
